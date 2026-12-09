@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help Me Finish IRONMAN Florida 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #111; background: #fff; line-height: 1.5; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px 64px; }
+  .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #F81D1D; }
+  h1 { font-size: 56px; font-weight: 900; line-height: 1; letter-spacing: -2px; margin: 14px 0 20px; }
+  .lede { font-size: 18px; color: #444; margin: 0 0 16px; }
+  .covers { margin: 0 0 40px; padding-left: 22px; font-size: 17px; color: #444; }
+  .covers li { margin: 6px 0; }
+  .card { border: 1px solid #e5e5e5; padding: 28px; margin-bottom: 32px; }
+  .amount { font-size: 40px; font-weight: 900; letter-spacing: -1px; }
+  .amount span { font-size: 18px; font-weight: 600; color: #737373; letter-spacing: 0; }
+  .bar { height: 14px; background: #efefef; margin: 18px 0 10px; }
+  .fill { height: 100%; background: #F81D1D; width: 0%; }
+  .meta { font-size: 14px; color: #525252; display: flex; justify-content: space-between; }
+  .btn { display: inline-block; margin-top: 20px; background: #111; color: #fff; text-decoration: none; font-weight: 800; padding: 16px 26px; letter-spacing: 0.5px; }
+  .btn.accent { background: #F81D1D; }
+  .sub { font-size: 14px; color: #737373; margin-top: 10px; }
+  h2 { font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #737373; margin: 0 0 14px; }
+  .facts { display: flex; flex-direction: column; gap: 14px; }
+  .fact { flex: none; }
+  .fact b { display: inline-block; min-width: 120px; font-size: 28px; font-weight: 900; color: #F81D1D; letter-spacing: -0.5px; }
+  .fact span { font-size: 13px; color: #525252; font-weight: 600; letter-spacing: 0.5px; }
+  ul.sponsors { list-style: none; padding: 0; margin: 0; }
+  ul.sponsors li { padding: 10px 0; border-bottom: 1px solid #efefef; font-size: 16px; font-weight: 600; }
+  .empty { font-size: 14px; color: #737373; }
+  footer { font-size: 13px; color: #737373; margin-top: 48px; border-top: 1px solid #e5e5e5; padding-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">SPONSOR WANTED</div>
+  <h1>Help me finish the distance.</h1>
+  <p class="lede">I'm a Texas Tech senior training for my first full IRONMAN. After IRONMAN 70.3 Ruidoso in July, I'm building toward IRONMAN Florida in Panama City Beach on November 6, 2027. Sponsorship covers:</p>
+  <ul class="covers">
+    <li>Race entry</li>
+    <li>Travel to Panama City Beach</li>
+    <li>Equipment and bike maintenance</li>
+    <li>Coaching</li>
+  </ul>
+
+  <div class="card">
+    <div class="amount" id="raised">$0 <span id="goalText">of $3,000 goal</span></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="meta"><span id="pct">0% funded</span><span>Updated manually</span></div>
+    <a class="btn accent" id="cashBtn" href="#" target="_blank" rel="noopener">Support on Cash App</a>
+    <div class="sub" id="cashNote"></div>
+  </div>
+
+  <div class="card">
+    <h2>THE RACE</h2>
+    <div class="facts">
+      <div class="fact"><b>140.6 mi</b><span>TOTAL</span></div>
+      <div class="fact"><b>2.4 mi</b><span>SWIM</span></div>
+      <div class="fact"><b>112 mi</b><span>BIKE</span></div>
+      <div class="fact"><b>26.2 mi</b><span>RUN</span></div>
+      <div class="fact"><b>Nov 6</b><span>2027 · PANAMA CITY BEACH, FL</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="sponsorCard">
+    <h2>SPONSORS</h2>
+    <ul class="sponsors" id="sponsorList"></ul>
+    <div class="empty" id="sponsorEmpty">Be the first to sponsor.</div>
+  </div>
+
+  <footer>
+    Questions or want to sponsor by check or Zelle? Contact Miguel Cornejo at miguelcornejo241@gmail.com.
+  </footer>
+
+</div>
+
+<script>
+  // ===== EDIT THESE VALUES =====
+  const GOAL = 3000;          // your fundraising goal in dollars
+  const RAISED = 0;           // update this number as sponsors pay
+  const CASHTAG = "miguelcornejoo"; // your Cash App $cashtag, without the $
+  const SHOW_SPONSOR_NAMES = true;  // set to false to hide the sponsor list
+  const SPONSORS = [
+    // "Business Name",
+  ];
+  // =============================
+
+  const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+  const pct = Math.min(100, Math.round((RAISED / GOAL) * 100));
+
+  document.getElementById("raised").firstChild.textContent = fmt(RAISED) + " ";
+  document.getElementById("goalText").textContent = "of " + fmt(GOAL) + " goal";
+  document.getElementById("fill").style.width = pct + "%";
+  document.getElementById("pct").textContent = pct + "% funded";
+
+  const cash = document.getElementById("cashBtn");
+  cash.href = "https://cash.app/$" + CASHTAG;
+  document.getElementById("cashNote").textContent = "Cash App: $" + CASHTAG;
+
+  const list = document.getElementById("sponsorList");
+  if (!SHOW_SPONSOR_NAMES) {
+    document.getElementById("sponsorCard").style.display = "none";
+  } else if (SPONSORS.length) {
+    SPONSORS.forEach(name => {
+      const li = document.createElement("li");
+      li.textContent = name;
+      list.appendChild(li);
+    });
+    document.getElementById("sponsorEmpty").style.display = "none";
+  }
+</script>
+</body>
+</html>
